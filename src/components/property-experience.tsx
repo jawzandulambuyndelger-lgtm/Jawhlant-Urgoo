@@ -3,7 +3,6 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ArrowRight,
   ArrowUpRight,
   Check,
   Compass,
@@ -24,6 +23,7 @@ import {
   floors,
   hotspots,
   threeRoomAreas,
+  twoRoomAreas,
   type Apartment,
   type ApartmentCode,
   type Block,
@@ -120,13 +120,11 @@ function ApartmentDialog({
   block,
   floor,
   onClose,
-  onCalculate,
 }: {
   apartment: Apartment;
   block: Block;
   floor: number;
   onClose: () => void;
-  onCalculate: (area: number) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState<"reference" | "model">("reference");
@@ -146,25 +144,7 @@ function ApartmentDialog({
     };
   }, []);
   const roomAreas =
-    apartment.rooms === 3
-      ? threeRoomAreas
-      : apartment.code === "B3" || apartment.code === "B4"
-        ? ([
-            ["Зочны өрөө", 17.7],
-            ["Гал тогоо", 4.53],
-            ["Унтлагын өрөө", 11.42],
-            ["Ариун цэврийн өрөө", 4.87],
-            ["Үүдний хэсэг", 3.07],
-            ["Тагт /0.5%/", 1.84],
-          ] as const)
-        : ([
-            ["Зочны өрөө", null],
-            ["Гал тогоо", null],
-            ["Унтлагын өрөө", null],
-            ["Ариун цэврийн өрөө", null],
-            ["Үүдний хэсэг", null],
-            ["Тагт", null],
-          ] as const);
+    apartment.rooms === 3 ? threeRoomAreas : twoRoomAreas;
   function view(v: CameraCommand["view"]) {
     setCommand((c) => ({ id: c.id + 1, view: v }));
   }
@@ -332,14 +312,7 @@ function ApartmentDialog({
               <FloorPlan selected={apartment.code} small />
               <span>Давхар дахь байрлал</span>
             </div>
-            {block === "B" ? (
-              <button
-                className="button gold"
-                onClick={() => onCalculate(apartment.area)}
-              >
-                Үнийн тооцоо хийх <ArrowRight size={17} />
-              </button>
-            ) : (
+            {block === "A" && (
               <p className="sold-note">
                 <Check size={18} /> А блокийн захиалга дууссан
               </p>
@@ -351,11 +324,7 @@ function ApartmentDialog({
   );
 }
 
-export default function PropertyExperience({
-  onCalculate,
-}: {
-  onCalculate: (area: number) => void;
-}) {
+export default function PropertyExperience() {
   const [block, setBlock] = useState<Block>("B");
   const [floor, setFloor] = useState(8);
   const [mode, setMode] = useState<ExplorationMode>("site");
@@ -831,10 +800,6 @@ export default function PropertyExperience({
           block={block}
           floor={floor}
           onClose={() => setSelected(undefined)}
-          onCalculate={(area) => {
-            setSelected(undefined);
-            onCalculate(area);
-          }}
         />
       )}
     </>

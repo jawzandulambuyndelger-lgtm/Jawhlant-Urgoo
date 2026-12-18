@@ -69,14 +69,7 @@ export default function Home() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [menu]);
-  function calculate(a: number) {
-    setArea(a);
-    document.getElementById("calculator")?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
-  }
+
   const nearby = [
     { name: "8-р цэцэрлэг", type: "education" },
     { name: "21-р цэцэрлэг", type: "education" },
@@ -288,11 +281,11 @@ export default function Home() {
                 </div>
                 <div>
                   <strong>1–3</strong>
-                  <span>Худалдаа, үйлчилгээ</span>
+                  <span>Худалдаа, үйлчилгээний давхар</span>
                 </div>
                 <div>
                   <strong>95–96</strong>
-                  <span>Блок тус бүрийн байр /ойролцоогоор/</span>
+                  <span>Блок тус бүрийн байр</span>
                 </div>
               </div>
               <a href="#explore" className="text-link">
@@ -301,7 +294,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <PropertyExperience onCalculate={calculate} />
+        <PropertyExperience />
         <section className="quality section-pad" id="quality">
           <div className="section-heading reveal">
             <div>
@@ -466,10 +459,6 @@ export default function Home() {
                     </li>
                   ))}
               </ul>
-              <p className="source-note">
-                Яг зай, зорчих хугацаа болон Google Maps-ийн баталгаажсан цэг
-                ирээгүй тул таамагласан мэдээлэл оруулаагүй.
-              </p>
             </div>
           </div>
         </section>

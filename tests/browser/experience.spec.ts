@@ -97,13 +97,10 @@ test("connected building, floor, apartment, interior and pricing journey", async
   await expect(page.getByRole("tab", { name: "Өрөө үзэх" })).toHaveCount(0);
   await page.getByRole("button", { name: "Интерьер томруулах" }).click();
   await page.getByRole("button", { name: "Байрны ерөнхий харагдац" }).click();
-  await page
-    .getByRole("button", { name: "Үнийн тооцоо хийх", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Байрны дэлгэрэнгүйг хаах" }).click();
   await expect(page.getByRole("dialog")).not.toBeVisible();
-  await expect(page.getByLabel("Нийт талбай", { exact: true })).toHaveValue(
-    "61.75",
-  );
+  await page.locator("#calculator").scrollIntoViewIfNeeded();
+  await page.getByLabel("Нийт талбай", { exact: true }).selectOption("61.75");
   await page.getByRole("button", { name: "100%", exact: true }).click();
   await expect(page.getByTestId("total-price")).toHaveText("247,000,000 ₮");
   await expect(page.getByTestId("remaining")).toHaveText("0 ₮");
@@ -118,7 +115,7 @@ test("connected building, floor, apartment, interior and pricing journey", async
     .filter({ has: page.locator("title", { hasText: "B1" }) });
   await b1.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog")).toContainText("42.67");
+  await expect(page.getByRole("dialog")).toContainText("43.43");
   await page.getByRole("button", { name: "Байрны дэлгэрэнгүйг хаах" }).click();
   await page
     .locator(".block-tabs button")
@@ -220,8 +217,8 @@ test("WebGL fallback preserves the apartment and price journey", async ({
     .getByRole("button", { name: "B3 байрны дэлгэрэнгүй", exact: true })
     .click();
   await expect(page.getByRole("dialog")).toContainText("43.43");
-  await page
-    .getByRole("button", { name: "Үнийн тооцоо хийх", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Байрны дэлгэрэнгүйг хаах" }).click();
+  await page.locator("#calculator").scrollIntoViewIfNeeded();
+  await page.getByLabel("Нийт талбай", { exact: true }).selectOption("43.43");
   await expect(page.getByTestId("total-price")).toHaveText("186,749,000 ₮");
 });
