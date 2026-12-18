@@ -1,0 +1,401 @@
+:root {
+  --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --motion-fast: 220ms;
+  --motion-medium: 450ms;
+}
+
+/* GSAP now owns entrances. These replace the old overlapping CSS reveals. */
+.reveal:not(.revealed),
+.hero-copy,
+.hero-image {
+  animation: none;
+}
+.hero-line {
+  display: block;
+}
+/* Custom-property transforms keep GSAP entrances independent of native hover
+   translate/scale, and return to transform:none when their tween completes. */
+[data-motion-item],
+.hero-eyebrow,
+.hero-line,
+.hero-copy > p,
+.hero-actions,
+.hero-location,
+.hero-edition,
+.visual-topline,
+.hero-image-caption,
+.image-counter,
+.dialog-top,
+.view-tabs,
+.apartment-info > *,
+.apartment-view,
+.hotspot-info h3,
+.hotspot-info p,
+.total-price,
+.price-result dd,
+.result-subtitle {
+  --motion-shift: initial;
+  transform: var(--motion-shift, none);
+}
+[data-motion-state="entering"] [data-motion-item] {
+  will-change: transform, opacity;
+}
+.hero-copy {
+  isolation: isolate;
+}
+.hero-atmosphere {
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 30% 65%, #d6b56d15, transparent 65%);
+}
+.hero-image,
+.about-image img,
+.retail-image img,
+.location-visual img {
+  transform: translateY(var(--image-drift, 0px)) scale(var(--image-overscan, 1))
+    scale(var(--image-reveal-scale, 1));
+  transition: scale 700ms var(--motion-ease);
+}
+.about-image,
+.retail-image,
+.location-visual {
+  overflow: hidden;
+}
+
+button,
+.button,
+.text-link,
+.phone-list a,
+.footer a,
+.icon-button,
+.scene-controls button,
+.type-options button,
+.payment-options button,
+.floor-buttons button {
+  transition:
+    color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-medium) ease,
+    box-shadow var(--motion-medium) ease,
+    translate var(--motion-medium) var(--motion-ease);
+}
+:where(
+    .button,
+    .text-link,
+    .unit-row,
+    .phone-list a,
+    .scene-controls button,
+    .icon-button
+  )
+  svg {
+  transition:
+    translate var(--motion-medium) var(--motion-ease),
+    rotate var(--motion-medium) var(--motion-ease),
+    color var(--motion-fast) ease;
+}
+.desktop-nav a::after {
+  transition: transform 450ms var(--motion-ease);
+}
+.desktop-nav a:hover::after,
+.desktop-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+.desktop-nav a {
+  transition: color 300ms ease;
+}
+.filter-tabs button,
+.view-tabs button,
+.scene-mode-nav button {
+  transition:
+    border-color 350ms ease,
+    color 300ms ease,
+    background-color 300ms ease;
+}
+.button:active,
+.icon-button:active,
+.scene-controls button:active,
+.type-options button:active,
+.payment-options button:active,
+.floor-buttons button:active {
+  translate: 0 1px;
+}
+.button:focus-visible,
+.unit-row:focus-visible,
+.icon-button:focus-visible {
+  box-shadow: 0 0 0 4px #c7a45a22;
+}
+.unit-row {
+  position: relative;
+  transition:
+    translate 350ms var(--motion-ease),
+    box-shadow 350ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+.unit-row.selected {
+  background: #e8eddf;
+  border-color: #b6a46e;
+  box-shadow: inset 3px 0 #c7a45a;
+}
+.floor-plan g polygon {
+  transition:
+    fill 200ms ease,
+    stroke 200ms ease,
+    opacity 200ms ease;
+}
+.floor-plan g.selected polygon {
+  stroke-width: 3;
+}
+.floor-plan-tooltip,
+.floor-hover-info {
+  animation: motion-detail-in 180ms var(--motion-ease) both;
+}
+.floor-hover-info {
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+.scene-stage:not([data-hover-floor=""]) .floor-hover-info {
+  border-color: #c7a45a;
+  box-shadow: 0 8px 26px #123c2d0b;
+}
+.quality-features > div {
+  transition: background-color 450ms ease;
+}
+.quality-features > div > svg,
+.retail-tags svg,
+.location-address > svg,
+.contact-aside svg {
+  transition:
+    translate 450ms var(--motion-ease),
+    color 300ms ease;
+}
+.scene-block,
+.floor-unit-label {
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    translate 350ms var(--motion-ease);
+}
+.floor-unit-label.active {
+  border-color: #c7a45a;
+  box-shadow: 0 4px 18px #123c2d20;
+}
+.hotspot-dot {
+  position: relative;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    transform 300ms var(--motion-ease);
+}
+.hotspot-dot::after,
+.room-hotspot > span::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid #c7a45a;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: motion-hotspot-pulse 3.8s ease-out infinite;
+  animation-play-state: paused;
+}
+.hotspot-dot.selected::after {
+  border-color: #f7f3ea;
+}
+.hotspot-dot:nth-child(even)::after {
+  animation-delay: 600ms;
+}
+.scene-stage[data-scene-in-view="true"] .hotspot-dot::after,
+.apartment-dialog[open] .room-hotspot > span::after {
+  animation-play-state: running;
+}
+.scene-stage[data-camera-moving="true"] .hotspot-dot::after {
+  animation-play-state: paused;
+}
+.room-hotspot > span {
+  position: relative;
+}
+.apartment-dialog[open] {
+  animation: motion-dialog-in 450ms var(--motion-ease) both;
+}
+.apartment-dialog[open]::backdrop {
+  animation: motion-fade-in 350ms ease both;
+}
+.mobile-nav {
+  animation: motion-menu-in 350ms var(--motion-ease) both;
+}
+.mobile-nav > a {
+  animation: motion-detail-in 450ms var(--motion-ease) both;
+}
+.mobile-nav > a:nth-child(2) {
+  animation-delay: 40ms;
+}
+.mobile-nav > a:nth-child(3) {
+  animation-delay: 80ms;
+}
+.mobile-nav > a:nth-child(4) {
+  animation-delay: 120ms;
+}
+.mobile-nav > a:nth-child(5) {
+  animation-delay: 160ms;
+}
+.mobile-nav > a:nth-child(6) {
+  animation-delay: 200ms;
+}
+body[data-motion-system="full"]
+  :is(.unit-row, .nearby-list li):not([data-motion-item]) {
+  animation: motion-detail-in 400ms var(--motion-ease) both;
+}
+.footer > a:last-child {
+  transition:
+    color 250ms ease,
+    translate 350ms var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-image:hover img,
+  .retail-image:hover img {
+    scale: 1.012;
+  }
+  .button:hover {
+    translate: 0 -2px;
+    box-shadow: 0 8px 24px #0b241b12;
+  }
+  .button:hover svg,
+  .text-link:hover svg:last-child,
+  .phone-list a:hover svg,
+  .unit-row:hover > svg {
+    translate: 3px -2px;
+  }
+  .unit-row:hover {
+    translate: 0 -3px;
+    border-color: #b6a46e;
+    box-shadow: 0 8px 20px #123c2d0b;
+  }
+  .quality-features > div:hover {
+    background-color: #ffffff04;
+  }
+  .quality-features > div:hover > svg {
+    translate: 0 -4px;
+    color: #d6b56d;
+  }
+  .retail-tags span:hover svg,
+  .location-address:hover > svg {
+    translate: 0 -3px;
+  }
+  .phone-list a:hover {
+    translate: 4px 0;
+  }
+  .scene-block:hover,
+  .floor-unit-label:hover,
+  .icon-button:hover {
+    translate: 0 -2px;
+  }
+  .floor-buttons button:hover {
+    translate: -2px 0;
+  }
+  .footer > a:last-child:hover {
+    translate: 0 -2px;
+  }
+}
+@keyframes motion-detail-in {
+  from {
+    opacity: 0.45;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes motion-dialog-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes motion-menu-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 8% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+@keyframes motion-hotspot-pulse {
+  0%,
+  62% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  68% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  [data-motion-item],
+  .hero-line,
+  .hero-image,
+  .hero-visual {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-image,
+  .about-image img,
+  .retail-image img,
+  .location-visual img {
+    translate: none;
+    scale: none;
+    transform: none !important;
+  }
+  .hero-atmosphere {
+    opacity: 0.45;
+  }
+  button,
+  a,
+  svg {
+    translate: none !important;
+  }
+  .hotspot-dot::after,
+  .room-hotspot > span::after {
+    display: none;
+  }
+  .unit-row:hover,
+  .button:hover,
+  .phone-list a:hover,
+  .floor-buttons button:hover,
+  .icon-button:hover,
+  .scene-block:hover,
+  .floor-unit-label:hover {
+    translate: none;
+  }
+}
